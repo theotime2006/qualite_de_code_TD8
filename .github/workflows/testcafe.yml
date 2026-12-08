@@ -28,4 +28,4 @@ jobs:
         run: npm install
 
       - name: Lancer le serveur PHP et exécuter les tests TestCafé
-        run: npx testcafe "chrome:headless --no-sandbox" tests/formulaire.test.js --app "php -S localhost:8000" --app-init-delay 2000
+        run: node ./node_modules/testcafe/bin/testcafe.js "chrome:headless --no-sandbox" tests/formulaire.test.js --app "php -S localhost:8000" --app-init-delay 2000
