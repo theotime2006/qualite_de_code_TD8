@@ -1,0 +1,31 @@
+name: CI - Tests End-to-End TestCafe
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  e2e-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Installer TestCafé
+        run: npm install
+
+      - name: Lancer le serveur PHP et exécuter les tests TestCafé
+        run: npx testcafe "chrome:headless --no-sandbox" tests/formulaire.test.js --app "php -S localhost:8000" --app-init-delay 2000

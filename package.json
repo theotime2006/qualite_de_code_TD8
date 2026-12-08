@@ -1,0 +1,12 @@
+{
+  "name": "tp-testcafe",
+  "version": "1.0.0",
+  "description": "TP TestCafe E2E",
+  "scripts": {
+    "test": "testcafe chrome tests/formulaire.test.js"
+  },
+  "devDependencies": {
+    "testcafe": "^3.7.0"
+  }
+}
+
